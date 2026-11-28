@@ -1,162 +1,144 @@
-# 🔮 AstroCheck — Six-Culture Verified Natal System
+# AstroCheck
 
-**AstroCheck** is an astronomical natal engine that computes, cross-verifies, and synthesizes birth charts across six traditional civilizational systems:
-1. **Jyotisha** (Vedic Sidereal — Parāśari Track, Lahiri Ayanamsha)
-2. **Western / Hellenistic** (Tropical Zodiac — Whole Sign Houses, Day/Night Sect)
-3. **BaZi / Four Pillars of Destiny** (Chinese Lunisolar, Heavenly Stems & Earthly Branches)
-4. **Maya Calendar** (Long Count & Calendar Round — GMT 584283 Correlation)
-5. **Tibetan Elemental Astrology** (Jungtsi 60-Year Rabjung Cycle, Mewa & Parkha)
-6. **JPL / Swiss Ephemeris** (Dual-Engine Astronomical Verification)
+**AstroCheck** is a local-first web app that calculates and cross-checks a birth chart across six traditional astrological and astronomical systems—without relying on AI to guess planetary positions.
+
+First, deterministic Python and astronomical libraries (`pysweph` / Swiss Ephemeris, `skyfield` / JPL DE421, `lunar_python`, `convertdate`, and `timezonefinder`) compute every degree, house, pillar, and timing cycle in milliseconds. Then, if you want a written interpretation or forecast through **2035**, you can either copy the ready-to-use **Prompt + Dossier** into any external AI chat or connect your own API key inside the app.
 
 ---
 
-## ⚡ Why Does AstroCheck Compute Results So Fast?
+## What Systems Are Calculated
 
-AstroCheck computes a complete six-culture chart and 9-domain convergence matrix in under **50 milliseconds**. Here is why:
-
-### 1. Pure Deterministic Math vs. LLM Token Generation
-- **Traditional AI astrology tools** ask a slow Large Language Model (LLM) to "generate a chart," which takes 10–30 seconds, burns tokens, and frequently hallucinates planetary degrees.
-- **AstroCheck flips this architecture:** Chart calculation is **100% deterministic mathematical code** running locally on CPU in memory before any AI is touched.
-
-### 2. Compiled C-Engine (`pysweph` / Swiss Ephemeris)
-- At the core is the **Swiss Ephemeris**, written in ultra-optimized, compiled C.
-- Instead of simulating solar system physics from scratch, it evaluates compressed **Chebyshev polynomial expansions** derived from NASA/JPL data.
-- Computing apparent longitude, latitude, speed, and house cusps for all 10 planetary bodies and the Ascendant takes less than **3 to 5 milliseconds**.
-
-### 3. $O(1)$ Modulo Calendrical Math
-The other cultural systems execute closed-form mathematical equations with zero external API calls:
-- **Maya Calendar:** Calculates the Long Count ($B.K.T.W.K$), Tzolkʼin ($N \pmod{13} + 1$), and Haabʼ using direct modulo arithmetic anchored to the Julian Day Number ($JDN - 584283$). Time taken: **$\approx 0.01$ ms**.
-- **Tibetan Jungtsi:** Direct circular arithmetic computes the 60-year Rabjung cycle, animal-element pairing, Mewa square, and Parkha trigram. Time taken: **$\approx 0.01$ ms**.
-- **Chinese BaZi (`lunar_python`):** Astronomical solar terms and lunisolar cycles are cached in memory as pre-indexed lookup tables. Computing Four Pillars, Ten Gods, and Luck Decades takes **under 2 ms**.
-
-### 4. Zero-Latency In-Memory Spatial Timezone Lookup
-- When you input coordinates, `TimezoneFinder` resolves the IANA timezone (e.g. `Europe/London`, `Asia/Tokyo`, `America/New_York`) using an in-memory spatial binary polygon tree in **$\approx 1$ ms** without network requests.
-
-### 5. Architectural Principle: Separation of Truth from Narrative
-$$\text{Deterministic Math (Instant, 100\% Accurate)} \longrightarrow \text{Structured Markdown Dossier} \longrightarrow \text{AI Explanation (On Demand)}$$
-The astronomical calculations provide an immutable foundation of truth. The AI is only invoked when you want deep, conversational interpretation, and it receives **rock-solid astronomical facts** as its input.
+1. **Jyotisha (Vedic Sidereal)** — Lahiri Ayanamsha, Lagna, Nakshatras, planetary dignities, and Vimshottari Mahadasha / Antardasha periods.
+2. **Western Hellenistic** — Tropical Whole Sign houses, Day/Night Sect, Lots of Fortune & Spirit, major aspects, and Annual Profections.
+3. **Chinese BaZi (Four Pillars of Destiny)** — Year, Month, Day, and Hour pillars, Day Master, Ten Gods, element balance, and 10-year Da Yun cycles.
+4. **Maya Calendar** — Long Count, Tzolkʼin, and Haabʼ (GMT 584283 correlation).
+5. **Tibetan Elemental (Jungtsi)** — 60-year Rabjung animal-element cycle, Mewa, and Parkha.
+6. **NASA JPL DE421 Cross-Check** — Verifies Swiss Ephemeris planetary longitudes against JPL ephemeris data (`Skyfield`).
 
 ---
 
-## 🚀 Quickstart & Running the Web App
+## Quick Start (Run Locally)
 
-### 1. Clone & Install Dependencies
-Ensure you have Python 3.11+ installed:
+### Prerequisites
+- **Python 3.11 or newer**
+- **Git**
+
+### 1. Clone the repository
 ```bash
 git clone https://github.com/BeeShrm76/AstroCheck.git
 cd AstroCheck
+```
+
+### 2. Create and activate a virtual environment (recommended)
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**Windows (Command Prompt):**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Launch the Application
-Run the FastAPI web server:
+### 4. Start the app
 ```bash
 python server.py
 ```
 
-### 3. Open in Your Browser
-Visit either of the following local URLs:
-- **`http://localhost:8000`**
-- **`http://127.0.0.1:8000`**
-
-*(Note: In Windows terminals, click `http://127.0.0.1:8000` or `http://localhost:8000` rather than `0.0.0.0` to ensure your browser resolves the local socket).*
+### 5. Open in your browser
+Open either address below:
+- **http://127.0.0.1:8000**
+- **http://localhost:8000**
 
 ---
 
-## 🌐 1-Click Cloud Deployment
+## How to Use AstroCheck
 
-Deploy your own live public instance of AstroCheck:
+### 1. Calculate a Chart
+1. Enter **Date of Birth** (`YYYY/MM/DD`), **Time of Birth** (`AM` / `PM`), **Time Certainty**, and **Gender**.
+2. Type a **Birthplace** (or click **Lookup Online**) to auto-fill **Latitude (`N`/`S`)** and **Longitude (`E`/`W`)**, or enter coordinates directly.
+3. Click **Calculate Six-Culture Chart**.
 
-### Option A: Render (Free Web Service)
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Beeshrm76/AstroCheck)
+### 2. Explore the Results Tabs
+- **9-Domain Convergence** — Shows cross-system agreement (`STRONG`, `MODERATE`, `WEAK`) across 9 life areas (vitality, career, wealth, partnership, home, creativity, health, education, and worldview).
+- **AI Dossier & Download** — Preview the complete markdown dossier, click **Copy Prompt + Dossier** to paste directly into ChatGPT, Claude, Gemini, or DeepSeek, or download it as `.MD` / `.TXT`. Includes computed cycles and transits through **2035**.
+- **Ask Live AI** — Ask custom questions or run the built-in 4-section 2035 report directly inside the browser using your own API key. Responses can be copied (**Copy Text Format**) or exported as a styled PDF (**Download PDF Format**).
+- **Six Traditions Hub** — View full tables for Jyotisha, Western Hellenistic, BaZi Four Pillars, Maya Calendar, Tibetan Jungtsi, and the Swiss Ephemeris vs. JPL DE421 verification table.
+- **Chronology & Timing** — Inspect your current Mahadasha/Antardasha, BaZi 10-year Da Yun schedule, and Hellenistic Annual Profection clock, or click **Generate with AI** for a synthesized past-and-future reading with PDF export.
 
-1. Click the **Deploy to Render** button above (or sign in to [render.com](https://render.com) and click **New > Web Service**).
-2. Select repository `Beeshrm76/AstroCheck`.
-3. Render automatically detects `render.yaml` and deploys your service.
-4. Your free public URL (e.g. `https://astrocheck.onrender.com`) is live in ~2 minutes with automatic HTTPS.
+### 3. Optional: Connect Your Own AI Provider
+You do **not** need an API key to calculate charts, view tables, or export dossiers.
 
-### Option B: Railway
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new)
+If you want to use **Ask Live AI** or **Generate with AI** inside the app:
+1. Click **AI Configuration** in the top-right header.
+2. Pick a provider—selecting a provider automatically sets its recommended Model ID (and shows quick preset buttons):
+   - **Google Gemini** (default: `gemini-3.8-flash`)
+   - **OpenAI** (default: `gpt-6.2-sol`)
+   - **Anthropic Claude** (default: `claude-sonnet-5-5`)
+   - **Groq** (default: `openai/gpt-oss-120b`)
+   - **OpenRouter** (default: `openrouter/auto`)
+   - **Other (Specify)** — works with any OpenAI-compatible REST endpoint (e.g., DeepSeek, Ollama, Mistral, LM Studio, local vLLM)
+3. Paste your API key and click **Save Settings**.
 
-1. Sign in to [railway.app](https://railway.app/new) and select **Deploy from GitHub repo**.
-2. Select `Beeshrm76/AstroCheck`. Railway automatically uses the `Dockerfile`.
-3. Go to **Settings > Networking** and click **Generate Domain** for your public URL.
+> **Privacy note:** API settings and keys are stored only in your browser's `localStorage` and are never written to any server database. Refreshing the page clears previous chart form entries and cached non-AI results while keeping your AI settings intact.
 
-### Option C: Docker Container
+---
+
+## Project Structure
+
+```text
+AstroCheck/
+├── server.py           # FastAPI web server & API routes (/ , /api/calculate , /api/ai/explain)
+├── app_engine.py       # Six-culture astronomical calculations, cycle ledger (2010–2035), dossier builder
+├── ai_service.py       # Multi-provider AI API client (Gemini, OpenAI, Anthropic, Groq, OpenRouter, Custom)
+├── static/
+│   └── index.html      # Single-page web UI, PDF generator, and AI Settings modal
+├── requirements.txt    # Python package dependencies
+├── Dockerfile          # Container setup for Python 3.11 + port 8000
+└── render.yaml         # Render deployment config
+```
+
+---
+
+## Deploy with Docker or Cloud
+
+### Docker
 ```bash
 docker build -t astrocheck .
 docker run -d -p 8000:8000 astrocheck
 ```
+Then open `http://localhost:8000`.
+
+### Render
+1. Fork or push this repo to GitHub.
+2. In [Render](https://render.com), create a **New Web Service** and select the repo.
+3. Render automatically reads `render.yaml` (`pip install -r requirements.txt` and `uvicorn server:app --host 0.0.0.0 --port $PORT`).
 
 ---
 
-## 🎨 Features & Architecture
+## Troubleshooting
 
-### 1. Playful 3D Claymorphism & Tarot Celestial Aesthetic
-- **Claymorphism Cards:** Tactile, rounded 3D cards with dual-layer inset and drop shadows, responsive spring physics, and vibrant jewel tones.
-- **Tarot Background:** Floating celestial SVG artwork featuring the **Tarot Sun**, **Crescent Moon**, **Eight-Point Arcana Star**, and mystical geometric motifs.
-
-### 2. Directional Coordinates & 12-Hour AM/PM Input Controls
-- **Separate AM / PM Selector:** Dedicated dropdown to select **AM** or **PM** for Time of Birth, with smart normalization (entering 24h formats like `14:30` automatically sets `PM` and displays `02:30`).
-- **Cardinal Direction Selectors:** Easily select **N (North)** or **S (South)** for Latitude, and **E (East)** or **W (West)** for Longitude.
-- **Smart Parsing:** Accepts standard positive degrees, signed decimals (e.g. `-33.8688` automatically sets direction to `S`), or values pasted with cardinal suffixes.
-- **Instant Geocoding:** Auto-populates degrees, cardinal directions, and historical timezones as soon as you enter a birthplace city or region.
-- **Quick Clear & Delete:** Dedicated inline delete buttons (`✕`) for Birth Time, Birthplace, Latitude, and Longitude, plus a 1-click **Clear Location Data** action.
-
-### 3. Multi-System Verification
-- **Dual-Engine Precision:** Cross-checked against Swiss Ephemeris and JPL DE421 ephemeris with alert threshold $<0.01^\circ$.
-- **Boundary & Uncertainty Audit:** Computes distance to Ascendant sign boundaries, Moon Navamsa boundaries, and BaZi double-hour boundaries under a configurable uncertainty interval.
-
-### 3. 9 Life-Domain Convergence Matrix
-Cross-cultural synthesis across Jyotisha, Western Hellenistic, and Sinic BaZi:
-- **D1:** Self & Vitality
-- **D2:** Career & Status
-- **D3:** Wealth & Gains
-- **D4:** Partnership & Marriage
-- **D5:** Family, Roots & Home
-- **D6:** Creativity & Focus
-- **D7:** Health & Routine
-- **D8:** Mind, Education & Craft
-- **D9:** Worldview & Ethics
-
-Each domain receives a convergence grade (**STRONG ⭐⭐⭐**, **MODERATE ⭐⭐**, or **WEAK**) based on genuine multi-system consensus without double-counting.
-
-### 4. 1-Click AI Dossier Export
-In the **AI Dossier & Download** tab:
-- **Copy Prompt + Dossier:** Copies the complete verified dataset with pre-engineered prompt instructions ready to paste into **ChatGPT, Claude, Gemini, or DeepSeek**.
-- **Download .MD / .TXT:** Exports an offline dossier file for personal archiving.
-
-### 5. Built-in AI Model Integration
-Connect your own API key directly inside the app:
-- Supported Providers: **Google Gemini**, **OpenAI**, **Anthropic Claude**, **Groq**, **OpenRouter**, and **Other (Custom Endpoint)** (DeepSeek, Ollama, Together AI, Mistral, Local vLLM, etc.).
-- **Security:** Keys are stored **strictly in your browser's local storage** (`localStorage`) and never written to our database.
-- Interactive conversational oracle with quick prompts for career convergence, aspect decoding, and timing windows.
+- **Browser says site cannot be reached on `0.0.0.0:8000`:** Open `http://127.0.0.1:8000` or `http://localhost:8000` instead.
+- **`pip install` fails on macOS/Linux (`externally-managed-environment`):** Make sure you created and activated the virtual environment in Step 2 before running `pip install -r requirements.txt`.
+- **Port `8000` is already in use:** Run on another port by setting the `PORT` environment variable before starting `server.py` (for example, `$env:PORT=8080; python server.py` on PowerShell or `PORT=8080 python server.py` on macOS/Linux).
+- **AI request returns a model error:** Open **AI Configuration** and verify your selected provider matches your API key and Model ID (or click one of the suggested model buttons under Model ID).
 
 ---
 
-## 📋 Requirements (`requirements.txt`)
+## Disclaimer
 
-```txt
-fastapi>=0.115.0
-uvicorn>=0.30.0
-pydantic>=2.9.0
-requests>=2.31.0
-pysweph>=2.10.3.6
-lunar_python>=1.4.9
-convertdate>=2.5.1
-timezonefinder>=5.2.0
-tzdata>=2024.1
-numpy>=1.26.0
-pandas>=2.2.0
-skyfield>=1.48
-skyfield-data>=7.0.0
-```
-
----
-
-## ⚖️ Epistemic & Ethical Caveat
-
-AstroCheck is a research and educational system for comparative cultural astronomy and traditional symbolic systems. 
-- Traditional astrological systems represent historically preserved symbolic typologies, **not empirically proven natural sciences or causal forces**.
-- This application **must not** be used for medical diagnoses, legal decisions, lifespan predictions, or guaranteed financial speculations.
-
+AstroCheck is an educational and comparative research tool for historical astronomical and symbolic systems. Outputs represent traditional symbolic frameworks rather than empirical science and must not be used for medical, legal, diagnostic, or financial decisions.

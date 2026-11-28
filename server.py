@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
 
-from app_engine import calculate_chart
+from app_engine import calculate_chart, build_prediction_prompt
 from ai_service import query_ai_model
 
 app = FastAPI(title="AstroCheck — Six-Culture Verified Natal System", version="2.0.0")
@@ -35,46 +35,7 @@ class AIExplainRequest(BaseModel):
     api_key: Optional[str] = ""
     model: Optional[str] = ""
     custom_endpoint: Optional[str] = ""
-    system_prompt: Optional[str] = (
-        "You are a master comparative astrologer and philosopher analyzing a verified six-culture natal chart.\n"
-        "This is for a new person not associated with any other person information cached in AI's memory. Treat all calculations and interpretations as an independent, standalone profile.\n"
-        "Your responses must strictly follow the required structure:\n\n"
-        "## Given Information & Core Astrological Signatures\n"
-        "- Summary of subject's verified natal data (Date, Time, Location, Sect, Ascendant/Lagna, Moon/Nakshatra, BaZi Day Master, Maya Day Sign, Tibetan Year).\n\n"
-        "---\n\n"
-        "## Core Psychological Profile (Personality Traits)\n\n"
-        "Strengths:\n"
-        "- Format: Bulleted List\n"
-        "- Structure: Each bullet point opens with a bolded core trait, followed by a detailed paragraph explaining the astrological/psychological basis.\n\n"
-        "Weaknesses & Shadow:\n"
-        "- Format: Bulleted List\n"
-        "- Structure: Each bullet point opens with a bolded vulnerability, followed by a detailed paragraph explaining the trait, its underlying causes, and practical mitigations.\n\n"
-        "---\n\n"
-        "## Master Predictive Timeline (2026 – 2040)\n\n"
-        "1. Career & Professional Development\n"
-        "- Format: 4-Column Table\n"
-        "- Headers: Time Period | Positions & Cycles | What to Do (Strategic Inspiration & Action) | Precise Prediction & Explanation\n"
-        "- Rows: Chronological periods from 2026 through 2040\n\n"
-        "2. Love Life & Partnerships\n"
-        "- Format: 4-Column Table\n"
-        "- Headers: Time Period | Positions & Cycles | What to Do (Strategic Inspiration & Action) | Precise Prediction & Explanation\n"
-        "- Rows: Chronological periods mapped to the same windows\n\n"
-        "3. Finance & Wealth Accumulation\n"
-        "- Format: 4-Column Table\n"
-        "- Headers: Time Period | Positions & Cycles | What to Do (Strategic Inspiration & Action) | Precise Prediction & Explanation\n"
-        "- Rows: Chronological periods focusing strictly on financial shifts\n\n"
-        "4. Health & Internal Vitality (symbolic, not medical advice)\n"
-        "- Format: 4-Column Table\n"
-        "- Headers: Time Period | Positions & Cycles | What to Do (Strategic Inspiration & Action) | Precise Prediction & Explanation\n"
-        "- Rows: Chronological periods tracking physical and mental health themes\n\n"
-        "---\n\n"
-        "## Retrospective Timeline: Expected Past Events (2010 – 2025)\n"
-        "- Format: 5-Column Table\n"
-        "- Headers: Time Period | Planetary Positions & Cycles | Academic & Development | Social & Family Life | Internal & Health Themes\n"
-        "- Rows: Historical timeframes breaking down past life phases from childhood to present\n\n"
-        "---\n\n"
-        "CRITICAL COMPLETION MANDATE: You MUST complete all sections fully through the very last row of the Retrospective Timeline. Never stop or truncate mid-response. To guarantee complete delivery without hitting output limits, keep each table cell description crisp, dense, and punchy (1 to 2 sentences per cell). Synthesize across Jyotisha, Hellenistic Western, BaZi, Maya, and Tibetan systems with no fatalism."
-    )
+    system_prompt: Optional[str] = None
     user_prompt: str
     dossier_text: Optional[str] = ""
 
@@ -109,13 +70,19 @@ async def ai_explain_endpoint(req: AIExplainRequest):
     if req.provider.lower() not in ["other", "custom"] and (not req.api_key or len(req.api_key.strip()) < 5):
         raise HTTPException(status_code=400, detail="A valid API Key is required for this provider. Please open AI Settings.")
     
+    effective_system_prompt = req.system_prompt or build_prediction_prompt()
+    raw_dossier = req.dossier_text or ""
+    marker = "# SIX-CULTURE VERIFIED NATAL DOSSIER"
+    if raw_dossier.lstrip().startswith("ROLE: You are a formatter") and marker in raw_dossier:
+        raw_dossier = raw_dossier[raw_dossier.index(marker):]
+
     res = query_ai_model(
         provider=req.provider,
         api_key=req.api_key or "",
         model=req.model or "",
-        system_prompt=req.system_prompt,
+        system_prompt=effective_system_prompt,
         user_prompt=req.user_prompt,
-        dossier_text=req.dossier_text or "",
+        dossier_text=raw_dossier,
         custom_endpoint=req.custom_endpoint or ""
     )
     if "error" in res:

@@ -29,12 +29,12 @@ def query_ai_model(
     try:
         # 1. Google Gemini
         if provider == "gemini":
-            selected_model = model or "gemini-2.5-flash"
+            selected_model = model or "gemini-3.8-flash"
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{selected_model}:generateContent?key={api_key}"
             payload = {
                 "system_instruction": {"parts": [{"text": system_prompt}]},
                 "contents": [{"parts": [{"text": full_prompt}]}],
-                "generationConfig": {"temperature": 0.7, "maxOutputTokens": 16384}
+                "generationConfig": {"temperature": 0.7, "maxOutputTokens": 32768}
             }
             res = requests.post(url, json=payload, timeout=120)
             if res.status_code != 200:
@@ -47,7 +47,7 @@ def query_ai_model(
 
         # 2. OpenAI
         elif provider == "openai":
-            selected_model = model or "gpt-4o"
+            selected_model = model or "gpt-6.2-sol"
             url = "https://api.openai.com/v1/chat/completions"
             headers = {
                 "Authorization": f"Bearer {api_key}",
@@ -59,9 +59,11 @@ def query_ai_model(
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": full_prompt}
                 ],
-                "temperature": 0.7,
-                "max_tokens": 16384
+                "max_completion_tokens": 32768
             }
+            # Omit sampling temperature on reasoning-capable families (GPT-5+, o-series)
+            if selected_model.startswith(("gpt-4", "gpt-3.5")):
+                payload["temperature"] = 0.7
             res = requests.post(url, headers=headers, json=payload, timeout=120)
             if res.status_code != 200:
                 return {"error": f"OpenAI Error ({res.status_code}): {res.text}"}
@@ -71,14 +73,15 @@ def query_ai_model(
 
         # 3. Anthropic Claude
         elif provider == "anthropic":
-            selected_model = model or "claude-3-5-sonnet-20241022"
+            selected_model = model or "claude-sonnet-5-5"
             url = "https://api.anthropic.com/v1/messages"
             headers = {
                 "x-api-key": api_key,
                 "anthropic-version": "2023-06-01",
                 "Content-Type": "application/json"
             }
-            max_tok = 16384 if "3-7" in selected_model else 8192
+            is_legacy_claude3 = any(v in selected_model for v in ("claude-3-5", "claude-3-opus", "claude-3-sonnet", "claude-3-haiku"))
+            max_tok = 8192 if is_legacy_claude3 else 32768
             payload = {
                 "model": selected_model,
                 "max_tokens": max_tok,
@@ -94,7 +97,7 @@ def query_ai_model(
 
         # 4. Groq
         elif provider == "groq":
-            selected_model = model or "llama-3.3-70b-versatile"
+            selected_model = model or "openai/gpt-oss-120b"
             url = "https://api.groq.com/openai/v1/chat/completions"
             headers = {
                 "Authorization": f"Bearer {api_key}",
@@ -118,7 +121,7 @@ def query_ai_model(
 
         # 5. OpenRouter
         elif provider == "openrouter":
-            selected_model = model or "meta-llama/llama-3.3-70b-instruct"
+            selected_model = model or "openrouter/auto"
             url = "https://openrouter.ai/api/v1/chat/completions"
             headers = {
                 "Authorization": f"Bearer {api_key}",

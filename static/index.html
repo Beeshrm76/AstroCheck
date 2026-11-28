@@ -593,7 +593,7 @@
         <button onclick="openAISettingsModal()"
           class="clay-button-secondary px-5 py-3 text-sm font-bold flex items-center gap-2.5 border-purple-500/30 text-purple-200 hover:text-white">
           <i data-lucide="bot" class="w-5 h-5 text-purple-400"></i>
-          <span id="nav-ai-status">AI Model Settings</span>
+          <span id="nav-ai-status">AI Configuration</span>
         </button>
       </div>
 
@@ -822,16 +822,6 @@
           <i data-lucide="layers" class="w-5 h-5"></i>
           <span>9-Domain Convergence</span>
         </button>
-        <button onclick="switchTab('tab-traditions')" id="nav-tab-traditions"
-          class="clay-button-secondary px-6 py-4 text-base font-semibold flex items-center gap-2.5 text-slate-300">
-          <i data-lucide="globe" class="w-5 h-5"></i>
-          <span>Six Traditions Hub</span>
-        </button>
-        <button onclick="switchTab('tab-chronology')" id="nav-tab-chronology"
-          class="clay-button-secondary px-6 py-4 text-base font-semibold flex items-center gap-2.5 text-slate-300">
-          <i data-lucide="clock" class="w-5 h-5"></i>
-          <span>Chronology & Timing</span>
-        </button>
         <button onclick="switchTab('tab-dossier')" id="nav-tab-dossier"
           class="clay-button-secondary px-6 py-4 text-base font-semibold flex items-center gap-2.5 text-slate-300">
           <i data-lucide="file-text" class="w-5 h-5"></i>
@@ -841,6 +831,16 @@
           class="clay-button-secondary px-6 py-4 text-base font-bold flex items-center gap-2.5 text-purple-300 border-purple-400/30">
           <i data-lucide="message-square" class="w-5 h-5 text-purple-400"></i>
           <span>Ask Live AI</span>
+        </button>
+        <button onclick="switchTab('tab-traditions')" id="nav-tab-traditions"
+          class="clay-button-secondary px-6 py-4 text-base font-semibold flex items-center gap-2.5 text-slate-300">
+          <i data-lucide="globe" class="w-5 h-5"></i>
+          <span>Six Traditions Hub</span>
+        </button>
+        <button onclick="switchTab('tab-chronology')" id="nav-tab-chronology"
+          class="clay-button-secondary px-6 py-4 text-base font-semibold flex items-center gap-2.5 text-slate-300">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+          <span>Chronology & Timing</span>
         </button>
       </div>
 
@@ -1000,81 +1000,20 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3" id="timing-clocks-grid"></div>
 
-        <!-- 1. Core Psychological Profile: Strengths & Weaknesses (Displayed Before Timeline) -->
-        <div id="psych-profile-container" class="space-y-6 pt-6 border-t border-slate-700/60">
-          <div>
-            <h4 class="font-tarot text-2xl font-bold text-purple-200">Core Psychological Profile (Personality Traits)</h4>
-            <p class="text-sm text-slate-400">Deterministic synthesis of foundational archetypes and behavioral tendencies across tradition intersections.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-6 rounded-3xl bg-slate-900/80 border border-emerald-500/30 space-y-4">
-              <div class="flex items-center gap-2 text-emerald-400 font-bold uppercase tracking-wider text-xs">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                <span>Core Strengths & Superpowers</span>
-              </div>
-              <ul id="strengths-list" class="space-y-4 text-sm text-slate-200"></ul>
-            </div>
-            <div class="p-6 rounded-3xl bg-slate-900/80 border border-rose-500/30 space-y-4">
-              <div class="flex items-center gap-2 text-rose-400 font-bold uppercase tracking-wider text-xs">
-                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-                <span>Core Weaknesses, Shadow & Mitigations</span>
-              </div>
-              <ul id="weaknesses-list" class="space-y-4 text-sm text-slate-200"></ul>
-            </div>
-          </div>
-        </div>
+        <!-- Calculated Timing Schedules (100% Dynamic Mathematically Computed Cycles) -->
+        <div id="timing-schedules-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-slate-700/60"></div>
 
-        <!-- 2. Master Predictive Timeline (2026 - 2040) Section -->
-        <div id="master-predictive-timeline-container" class="space-y-6 pt-6 border-t border-slate-700/60">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h4 class="font-tarot text-2xl font-bold text-amber-200">Master Predictive Timeline (2026 – 2040)</h4>
-              <p class="text-sm text-slate-400">Multi-cultural multi-year projections across four life dimensions with actionable inspiration.</p>
-            </div>
-            <!-- Category Filter Pills -->
-            <div class="flex flex-wrap gap-2" id="timeline-cat-pills">
-              <button onclick="switchTimelineCategory('career')" id="btn-cat-career" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40">💼 Career & Professional</button>
-              <button onclick="switchTimelineCategory('love_life')" id="btn-cat-love_life" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-400 border border-slate-700">❤️ Love Life & Partnerships</button>
-              <button onclick="switchTimelineCategory('finance')" id="btn-cat-finance" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-400 border border-slate-700">💰 Finance & Wealth</button>
-              <button onclick="switchTimelineCategory('health')" id="btn-cat-health" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-400 border border-slate-700">🌿 Health & Vitality</button>
-            </div>
+        <!-- On-Demand Personalized Synthesis Notice -->
+        <div class="p-6 rounded-3xl bg-purple-950/30 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h4 class="font-tarot text-lg font-bold text-amber-200">Need Personalized Predictions & Personality Profile?</h4>
+            <p class="text-sm text-slate-300">Every birth chart has unique planetary dignities, timing lords, and psychological tendencies. Click <strong>Generate with AI</strong> above to synthesize a personalized forecast and personality breakdown directly from your verified coordinates.</p>
           </div>
-          <!-- 4-Column Table for Predictive Timeline (With What to Do / Inspiration) -->
-          <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60 shadow-xl">
-            <table class="w-full text-left text-sm" id="timeline-table">
-              <thead class="bg-slate-900/90 text-xs font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800">
-                <tr>
-                  <th class="p-4 w-40">Time Period</th>
-                  <th class="p-4 w-60">Positions & Cycles</th>
-                  <th class="p-4 w-72">What to Do (Inspiration & Action)</th>
-                  <th class="p-4">Precise Prediction & Explanation</th>
-                </tr>
-              </thead>
-              <tbody id="timeline-table-body" class="divide-y divide-slate-800/60 text-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 3. Retrospective Timeline: Expected Past Events (2010 – 2025) -->
-        <div id="retrospective-timeline-container" class="space-y-4 pt-6 border-t border-slate-700/60">
-          <div>
-            <h4 class="font-tarot text-2xl font-bold text-cyan-200">Retrospective Timeline: Expected Past Events (2010 – 2025)</h4>
-            <p class="text-sm text-slate-400">Historical validation phases mapping astrological triggers against lived development.</p>
-          </div>
-          <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/60 shadow-xl">
-            <table class="w-full text-left text-sm" id="retrospective-table">
-              <thead class="bg-slate-900/90 text-xs font-bold uppercase tracking-wider text-cyan-400 border-b border-slate-800">
-                <tr>
-                  <th class="p-3.5 w-40">Time Period</th>
-                  <th class="p-3.5 w-60">Planetary Positions & Cycles</th>
-                  <th class="p-3.5">Academic & Development</th>
-                  <th class="p-3.5">Social & Family Life</th>
-                  <th class="p-3.5">Internal & Health Themes</th>
-                </tr>
-              </thead>
-              <tbody id="retrospective-table-body" class="divide-y divide-slate-800/60 text-slate-200"></tbody>
-            </table>
-          </div>
+          <button onclick="generateAIChronology()"
+            class="clay-button-secondary px-5 py-3 text-xs font-bold text-purple-200 border-purple-400/40 shrink-0 flex items-center gap-2 hover:text-white">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+            <span>Generate Now</span>
+          </button>
         </div>
       </div>
 
@@ -1176,7 +1115,7 @@
         <!-- Chat Input Form -->
         <form onsubmit="handleSendAIQuestion(event)" class="flex gap-4">
           <input type="text" id="ai-user-query"
-            value="Predict my detailed upcoming timeline and life events based on my cross-tradition planetary positions and active timing cycles."
+            value="Generate my complete 4-section prediction report (Section 1: Profile, Section 2: Predictions till 2035 Events Only, Section 3: Past Events 2010-2025, Section 4: Astrologer's Detailed View till 2035) strictly from my pre-calculated dossier."
             placeholder="Ask anything about your six-culture chart..."
             class="clay-input flex-1 px-5 py-4 text-base">
           <button type="submit" id="btn-send-ai"
@@ -1217,7 +1156,7 @@
         <!-- Provider Selection -->
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">AI Provider</label>
-          <select id="modal-ai-provider" onchange="updateModelPresets()"
+          <select id="modal-ai-provider" onchange="updateModelPresets(true)"
             class="clay-input w-full px-5 py-3.5 text-base bg-slate-900">
             <option value="gemini">Google Gemini</option>
             <option value="openai">OpenAI</option>
@@ -1242,9 +1181,10 @@
         <!-- Model Name -->
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">Model ID</label>
-          <input type="text" id="modal-ai-model" value="gemini-2.5-flash"
+          <input type="text" id="modal-ai-model" value="gemini-3.8-flash"
             class="clay-input w-full px-5 py-3.5 text-base font-mono">
-          <p id="modal-model-hint" class="text-xs text-slate-400 mt-1.5">Recommended: gemini-2.5-flash</p>
+          <p id="modal-model-hint" class="text-xs text-slate-400 mt-1.5">Recommended: gemini-3.8-flash</p>
+          <div id="modal-model-presets" class="flex flex-wrap gap-1.5 mt-2"></div>
         </div>
 
         <!-- API Key Input -->
@@ -1295,6 +1235,8 @@
     window['lastChronologyAIReply'] = null;
     window['ai_replies'] = {};
 
+    const DEFAULT_PREDICTION_QUERY = "Generate my complete 4-section prediction report (Section 1: Profile, Section 2: Predictions till 2035 Events Only, Section 3: Past Events 2010-2025, Section 4: Astrologer's Detailed View till 2035) strictly from my pre-calculated dossier.";
+
     // Purge cached past details and non-AI storage on page reload/navigation
     function purgeAllPastMemoryExceptAI() {
       try {
@@ -1302,7 +1244,8 @@
           'astrocheck_ai_provider',
           'astrocheck_ai_model',
           'astrocheck_ai_key',
-          'astrocheck_ai_custom_endpoint'
+          'astrocheck_ai_custom_endpoint',
+          'astrocheck_ai_models_migrated_v2'
         ];
         const preserved = {};
         aiKeys.forEach(k => {
@@ -1340,7 +1283,7 @@
       const resultsContainer = document.getElementById('results-container');
       if (resultsContainer) resultsContainer.classList.add('hidden');
 
-      ['chronology-highlight', 'timing-clocks-grid', 'strengths-list', 'weaknesses-list', 'timeline-table-body', 'retrospective-table-body', 'dossier-preview'].forEach(id => {
+      ['chronology-highlight', 'timing-clocks-grid', 'timing-schedules-grid', 'dossier-preview'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = '';
       });
@@ -1355,7 +1298,7 @@
 
       const qInput = document.getElementById('ai-user-query');
       if (qInput) {
-        qInput.value = "Predict my detailed upcoming timeline and life events based on my cross-tradition planetary positions and active timing cycles.";
+        qInput.value = DEFAULT_PREDICTION_QUERY;
       }
     }
 
@@ -2007,190 +1950,115 @@
         jplRows += `</tbody>`;
         document.getElementById('jpl-table').innerHTML = jplRows;
 
-        // 6. Chronology Tab
+        // 6. Chronology Tab (100% Dynamically Computed per Subject)
+        const curMD = j.vimshottari.current_mahadasha;
+        const curAD = j.vimshottari.current_antardasha;
+        const mdLabel = curMD ? `${curMD.lord} Mahadasha` : 'Active Period';
+        const adLabel = (curMD && curAD) ? `${curMD.lord}–${curAD.lord} Antardasha (${curAD.start_date} to ${curAD.end_date})` : (curMD ? `Until ${curMD.end_date}` : 'N/A');
+
+        const curDY = b.current_da_yun;
+        const dyTitle = curDY && curDY.ganZhi ? `${curDY.ganZhi} Pillar` : (curDY ? 'Childhood Pre-Luck Phase' : '10-Year Da Yun Pillar');
+        const dySub = curDY ? `${curDY.start_year}–${curDY.end_year} (Ages ${curDY.start_age}–${curDY.end_age})` : `Day Master ${b.day_master} (${b.day_master_element})`;
+
+        const prof = w.annual_profection || {};
+
         document.getElementById('chronology-highlight').innerHTML = `
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Primary Timing Alignment</span>
-          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 font-bold text-xs">SYNTHESIS OVERLAP</span>
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 font-bold text-xs">DYNAMICALLY COMPUTED</span>
         </div>
-        <h4 class="font-tarot text-2xl font-bold text-amber-200">Continuous Chronological Progression</h4>
+        <h4 class="font-tarot text-2xl font-bold text-amber-200">Active Multi-Culture Chronology</h4>
         <p class="text-base text-slate-200 leading-relaxed">
-          Harmonized view of your <strong>Vimshottari Dasha</strong>, <strong>BaZi 10-Year Luck Pillar</strong>, and <strong>Western Annual Profection</strong>. 
-          Demands focused skill refinement, institutional discipline, and strategic accountability.
+          Your verified birth instant activates <strong>${curMD ? curMD.lord : 'Active'}${curAD ? '–' + curAD.lord : ''} Dasha</strong> in Jyotisha,
+          <strong>${dyTitle}</strong> in BaZi, and <strong>House ${prof.house} (${prof.sign}, lord ${prof.lord_of_year || 'Sign Lord'})</strong> for Age ${prof.age} in Hellenistic Annual Profections.
         </p>
       `;
 
         document.getElementById('timing-clocks-grid').innerHTML = `
         <div class="p-5 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-1.5">
           <p class="text-xs font-bold text-amber-400 uppercase tracking-wider">🕉️ Jyotisha Vimshottari</p>
-          <p class="text-base font-bold text-slate-100">${j.vimshottari.current_mahadasha ? j.vimshottari.current_mahadasha.lord + ' Mahadasha' : 'Active Period'}</p>
-          <p class="text-xs text-slate-400">Until ${j.vimshottari.current_mahadasha ? j.vimshottari.current_mahadasha.end_date : 'N/A'}</p>
+          <p class="text-base font-bold text-slate-100">${mdLabel}${curAD ? ' (' + curAD.lord + ' AD)' : ''}</p>
+          <p class="text-xs text-slate-400">${adLabel}</p>
         </div>
         <div class="p-5 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-1.5">
           <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">🐉 BaZi Decade Luck</p>
-          <p class="text-base font-bold text-slate-100">10-Year Da Yun Pillar</p>
-          <p class="text-xs text-slate-400">Direct Officer / Resource Phase</p>
+          <p class="text-base font-bold text-slate-100">${dyTitle}</p>
+          <p class="text-xs text-slate-400">${dySub}</p>
         </div>
         <div class="p-5 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-1.5">
           <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">🏛️ Western Profection</p>
-          <p class="text-base font-bold text-slate-100">House ${w.annual_profection.house} (${w.annual_profection.sign})</p>
-          <p class="text-xs text-slate-400">Age ${w.annual_profection.age} Annual Focus</p>
+          <p class="text-base font-bold text-slate-100">House ${prof.house} (${prof.sign})</p>
+          <p class="text-xs text-slate-400">Age ${prof.age} • Lord of the Year: ${prof.lord_of_year || '-'}</p>
         </div>
       `;
 
-        // 7. Render Extended Master Timeline, Retrospective, & Psychological Profile
-        renderTimeline(data.timeline || []);
-        renderRetrospective(data.past_milestones || []);
-        renderPsychProfile(data.strengths || [], data.weaknesses || []);
+        // Render Mathematical Timing Schedules (Mahadashas & Da Yun Pillars)
+        const schedulesEl = document.getElementById('timing-schedules-grid');
+        if (schedulesEl) {
+          const mdRows = (j.vimshottari.mahadashas || []).map(md => {
+            const isCur = curMD && md.lord === curMD.lord && md.start_date === curMD.start_date;
+            return `
+              <tr class="${isCur ? 'bg-amber-500/15 text-amber-200 font-bold' : 'text-slate-300'} border-b border-slate-800/60">
+                <td class="py-2 px-3">${md.lord}${isCur ? ' ★' : ''}</td>
+                <td class="py-2 px-3 font-mono text-xs">${md.start_date}</td>
+                <td class="py-2 px-3 font-mono text-xs">${md.end_date}</td>
+                <td class="py-2 px-3 font-mono text-xs text-right">${md.years}y</td>
+              </tr>
+            `;
+          }).join('');
 
-        // 8. Dossier Text Area
+          const dyRows = (b.da_yun || []).filter(dy => dy.ganZhi).map(dy => {
+            const isCur = curDY && dy.start_year === curDY.start_year && dy.ganZhi === curDY.ganZhi;
+            return `
+              <tr class="${isCur ? 'bg-emerald-500/15 text-emerald-200 font-bold' : 'text-slate-300'} border-b border-slate-800/60">
+                <td class="py-2 px-3">${dy.ganZhi}${isCur ? ' ★' : ''}</td>
+                <td class="py-2 px-3 font-mono text-xs">Ages ${dy.start_age}–${dy.end_age}</td>
+                <td class="py-2 px-3 font-mono text-xs">${dy.start_year}–${dy.end_year}</td>
+              </tr>
+            `;
+          }).join('');
+
+          schedulesEl.innerHTML = `
+            <div class="p-6 rounded-3xl bg-slate-900/80 border border-amber-500/20 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-tarot text-lg font-bold text-amber-300">Vimshottari Mahadasha Schedule</h4>
+                <span class="text-[11px] font-mono text-slate-400">${j.vimshottari.birth_nakshatra} Pada ${j.vimshottari.birth_pada}</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="text-slate-400 border-b border-slate-700 uppercase">
+                    <tr><th class="py-2 px-3">Lord</th><th class="py-2 px-3">Start</th><th class="py-2 px-3">End</th><th class="py-2 px-3 text-right">Span</th></tr>
+                  </thead>
+                  <tbody>${mdRows}</tbody>
+                </table>
+              </div>
+            </div>
+            <div class="p-6 rounded-3xl bg-slate-900/80 border border-emerald-500/20 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-tarot text-lg font-bold text-emerald-300">BaZi 10-Year Da Yun Pillars</h4>
+                <span class="text-[11px] font-mono text-slate-400">Day Master: ${b.day_master}</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="text-slate-400 border-b border-slate-700 uppercase">
+                    <tr><th class="py-2 px-3">Pillar</th><th class="py-2 px-3">Age Range</th><th class="py-2 px-3">Years</th></tr>
+                  </thead>
+                  <tbody>${dyRows || '<tr><td colspan="3" class="py-3 px-3 text-slate-500">Da Yun pillars unavailable</td></tr>'}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        // 7. Dossier Text Area
         document.getElementById('dossier-preview').value = data.export_markdown;
 
         lucide.createIcons();
       }
 
-      // -------------------------------------------------------------
-      // Predictive Timeline & Retrospective Functions
-      // -------------------------------------------------------------
-      let currentTimelineCategory = 'career';
-      let currentTimelineData = [];
-
-      function renderTimeline(timelineList) {
-        currentTimelineData = timelineList || [];
-        updateTimelineTable();
-      }
-
-      function switchTimelineCategory(cat) {
-        currentTimelineCategory = cat;
-        const cats = ['career', 'love_life', 'finance', 'health'];
-        cats.forEach(c => {
-          const btn = document.getElementById('btn-cat-' + c);
-          if (!btn) return;
-          if (c === cat) {
-            btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-md';
-          } else {
-            btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200';
-          }
-        });
-        updateTimelineTable();
-      }
-
-      function updateTimelineTable() {
-        const tbody = document.getElementById('timeline-table-body');
-        if (!tbody) return;
-        if (!currentTimelineData || currentTimelineData.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500">Calculate chart to generate timeline.</td></tr>`;
-          return;
-        }
-
-        let html = '';
-        currentTimelineData.forEach(row => {
-          const pp = row.planetary_positions || {};
-          const catText = (row.categories && row.categories[currentTimelineCategory]) || '-';
-          const actionText = (row.categories && row.categories[currentTimelineCategory + '_action']) || 'Focus on disciplined execution and strategic alignment.';
-          html += `
-            <tr class="hover:bg-slate-900/60 transition-colors">
-              <td class="p-4 align-top font-bold text-amber-300 whitespace-nowrap">
-                <div class="text-sm font-tarot">${row.period_label}</div>
-                <div class="text-xs text-slate-400 font-mono mt-0.5">${row.major_window || ''}</div>
-              </td>
-              <td class="p-4 align-top text-xs space-y-1">
-                <div><span class="text-amber-400 font-bold">Dasha:</span> <span class="text-slate-200">${pp.dasha || '-'}</span></div>
-                <div><span class="text-indigo-400 font-bold">Profection:</span> <span class="text-slate-300">${pp.profection || '-'}</span></div>
-                <div><span class="text-emerald-400 font-bold">BaZi Year:</span> <span class="text-slate-300 font-mono">${pp.bazi_year || '-'}</span></div>
-                ${pp.interactions && pp.interactions !== 'none' ? `<div><span class="text-rose-400 font-bold">Interactions:</span> <span class="text-rose-200/90 font-mono">${pp.interactions}</span></div>` : ''}
-              </td>
-              <td class="p-4 align-top text-xs leading-relaxed text-amber-100 bg-amber-950/20 rounded-xl border border-amber-500/20">
-                <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
-                  <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>What to Do:</span>
-                </div>
-                ${actionText}
-              </td>
-              <td class="p-4 align-top text-sm leading-relaxed text-slate-200">
-                ${catText}
-              </td>
-            </tr>
-          `;
-        });
-        tbody.innerHTML = html;
-        lucide.createIcons();
-      }
-
-      function renderRetrospective(pastMilestones) {
-        const tbody = document.getElementById('retrospective-table-body');
-        if (!tbody) return;
-        if (!pastMilestones || pastMilestones.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Calculate chart to view historical milestones.</td></tr>`;
-          return;
-        }
-
-        let html = '';
-        pastMilestones.forEach(m => {
-          html += `
-            <tr class="hover:bg-slate-900/60 transition-colors">
-              <td class="p-3.5 align-top font-bold text-cyan-300 text-xs">
-                <div>${m.period_label}</div>
-                <div class="text-[11px] text-slate-400 font-mono mt-0.5">Year ${m.year} (Age ${m.age})</div>
-              </td>
-              <td class="p-3.5 align-top text-xs text-slate-300 font-medium">
-                ${m.astrological_trigger}
-              </td>
-              <td class="p-3.5 align-top text-xs text-slate-200 leading-relaxed">
-                ${m.expected_theme}
-              </td>
-              <td class="p-3.5 align-top text-xs text-slate-300 leading-relaxed">
-                Pivotal relational transitions, peer adjustments, or family matrix shifts around age ${m.age}.
-              </td>
-              <td class="p-3.5 align-top text-xs text-slate-300 leading-relaxed">
-                Physical endurance milestones, stress regulation testing, or psychosomatic boundary awakening.
-              </td>
-            </tr>
-          `;
-        });
-        tbody.innerHTML = html;
-      }
-
-      function renderPsychProfile(strengths, weaknesses) {
-        const sList = document.getElementById('strengths-list');
-        const wList = document.getElementById('weaknesses-list');
-        if (!sList || !wList) return;
-
-        let sHtml = '';
-        (strengths || []).forEach(s => {
-          sHtml += `
-            <li class="p-3.5 rounded-2xl bg-emerald-950/20 border border-emerald-500/20 space-y-1">
-              <div class="flex items-center justify-between">
-                <strong class="text-emerald-300 font-bold text-sm font-tarot">${s.title}</strong>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">CORE TRAIT</span>
-              </div>
-              <p class="text-xs text-slate-400 italic">${s.tradition_basis}</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-1">${s.description}</p>
-            </li>
-          `;
-        });
-        sList.innerHTML = sHtml;
-
-        let wHtml = '';
-        (weaknesses || []).forEach(w => {
-          wHtml += `
-            <li class="p-3.5 rounded-2xl bg-rose-950/20 border border-rose-500/20 space-y-1">
-              <div class="flex items-center justify-between">
-                <strong class="text-rose-300 font-bold text-sm font-tarot">${w.title}</strong>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">SHADOW</span>
-              </div>
-              <p class="text-xs text-slate-400 italic">${w.tradition_basis}</p>
-              <p class="text-xs text-slate-200 leading-relaxed mt-1"><strong class="text-rose-400">Vulnerability:</strong> ${w.vulnerability}</p>
-              <p class="text-xs text-amber-200/90 leading-relaxed mt-1"><strong class="text-amber-400">Mitigation:</strong> ${w.mitigation}</p>
-            </li>
-          `;
-        });
-        wList.innerHTML = wHtml;
-      }
-
       // Tab Switching Logic
       function switchTab(activeTabId) {
-        const tabIds = ['tab-convergence', 'tab-traditions', 'tab-chronology', 'tab-dossier', 'tab-ask-ai'];
+        const tabIds = ['tab-convergence', 'tab-dossier', 'tab-ask-ai', 'tab-traditions', 'tab-chronology'];
         tabIds.forEach(id => {
           const el = document.getElementById(id);
           const navEl = document.getElementById('nav-' + id);
@@ -2275,47 +2143,123 @@
         lucide.createIcons();
       }
 
-      function updateModelPresets() {
+      const PROVIDER_MODEL_PRESETS = {
+        gemini: {
+          defaultModel: 'gemini-3.8-flash',
+          placeholder: 'e.g. gemini-3.8-flash',
+          hint: 'Recommended: gemini-3.8-flash (fast) or gemini-4-hydrogen / gemini-4-carbon (frontier).',
+          suggested: ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-4-carbon', 'gemini-4-argon']
+        },
+        openai: {
+          defaultModel: 'gpt-6.2-sol',
+          placeholder: 'e.g. gpt-6.2-sol',
+          hint: 'Recommended: gpt-6.2-sol (balanced), gpt-6.2-astra (flagship), or gpt-6-luna (fast).',
+          suggested: ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna']
+        },
+        anthropic: {
+          defaultModel: 'claude-sonnet-5-5',
+          placeholder: 'e.g. claude-sonnet-5-5',
+          hint: 'Recommended: claude-sonnet-5-5 (balanced), claude-opus-5-5 (deep), or claude-haiku-5-5 (fast).',
+          suggested: ['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5']
+        },
+        groq: {
+          defaultModel: 'openai/gpt-oss-120b',
+          placeholder: 'e.g. openai/gpt-oss-120b',
+          hint: 'Recommended: openai/gpt-oss-120b, qwen/qwen3.8-27b, or llama-3.3-70b-versatile.',
+          suggested: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'llama-3.3-70b-versatile']
+        },
+        openrouter: {
+          defaultModel: 'openrouter/auto',
+          placeholder: 'e.g. openrouter/auto',
+          hint: 'Recommended: openrouter/auto (smart router) or frontier model slugs.',
+          suggested: ['openrouter/auto', 'anthropic/claude-sonnet-5-5', 'openai/gpt-6.2-sol', 'deepseek/deepseek-v4-flash']
+        },
+        other: {
+          defaultModel: '',
+          placeholder: 'e.g. deepseek-chat, mistral-large-latest, or local model',
+          hint: 'Specify the model identifier supported by your custom OpenAI-compatible endpoint.',
+          suggested: ['deepseek-chat', 'mistral-large-latest', 'llama3.3']
+        }
+      };
+
+      const LEGACY_DEFAULT_MODELS = new Set([
+        'gemini-2.5-flash',
+        'gpt-4o',
+        'claude-3-5-sonnet-20241022',
+        'meta-llama/llama-3.3-70b-instruct'
+      ]);
+
+      function getDefaultModelForProvider(provider) {
+        const cfg = PROVIDER_MODEL_PRESETS[provider] || PROVIDER_MODEL_PRESETS.gemini;
+        return cfg.defaultModel;
+      }
+
+      function selectPresetModel(modelName) {
+        const modelInput = document.getElementById('modal-ai-model');
+        if (modelInput) {
+          modelInput.value = modelName;
+        }
+        renderModelPresetChips();
+      }
+
+      function renderModelPresetChips() {
+        const provider = document.getElementById('modal-ai-provider').value;
+        const container = document.getElementById('modal-model-presets');
+        const currentVal = (document.getElementById('modal-ai-model').value || '').trim();
+        if (!container) return;
+
+        const cfg = PROVIDER_MODEL_PRESETS[provider] || PROVIDER_MODEL_PRESETS.other;
+        container.innerHTML = cfg.suggested.map(m => {
+          const isActive = currentVal === m;
+          const cls = isActive
+            ? 'bg-purple-500/30 border-purple-400 text-purple-100 font-bold'
+            : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:border-purple-400/60 hover:text-white';
+          return `<button type="button" onclick="selectPresetModel('${m}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-mono transition-colors ${cls}">${m}</button>`;
+        }).join('');
+      }
+
+      function updateModelPresets(isProviderChange = false) {
         const provider = document.getElementById('modal-ai-provider').value;
         const modelInput = document.getElementById('modal-ai-model');
         const hint = document.getElementById('modal-model-hint');
         const customContainer = document.getElementById('modal-custom-endpoint-container');
+        const cfg = PROVIDER_MODEL_PRESETS[provider] || PROVIDER_MODEL_PRESETS.other;
 
         if (provider === 'other') {
           customContainer.classList.remove('hidden');
-          modelInput.placeholder = 'e.g. deepseek-chat, mistral-large, or custom model';
-          hint.innerText = 'Specify the model identifier supported by your custom endpoint.';
         } else {
           customContainer.classList.add('hidden');
-          if (provider === 'gemini') {
-            modelInput.placeholder = 'e.g. gemini-2.5-flash';
-            hint.innerText = 'Specify any Google Gemini model identifier.';
-          } else if (provider === 'openai') {
-            modelInput.placeholder = 'e.g. gpt-4o';
-            hint.innerText = 'Specify any OpenAI model identifier.';
-          } else if (provider === 'anthropic') {
-            modelInput.placeholder = 'e.g. claude-3-5-sonnet-20241022';
-            hint.innerText = 'Specify any Anthropic Claude model identifier.';
-          } else if (provider === 'groq') {
-            modelInput.placeholder = 'e.g. llama-3.3-70b-versatile';
-            hint.innerText = 'Specify any Groq-hosted model identifier.';
-          } else if (provider === 'openrouter') {
-            modelInput.placeholder = 'e.g. meta-llama/llama-3.3-70b-instruct';
-            hint.innerText = 'Specify any OpenRouter model identifier.';
+        }
+
+        modelInput.placeholder = cfg.placeholder;
+        hint.innerText = cfg.hint;
+
+        if (isProviderChange) {
+          const savedProvider = localStorage.getItem('astrocheck_ai_provider');
+          const savedModel = localStorage.getItem('astrocheck_ai_model');
+          if (savedProvider === provider && savedModel && !LEGACY_DEFAULT_MODELS.has(savedModel)) {
+            modelInput.value = savedModel;
+          } else {
+            modelInput.value = cfg.defaultModel;
           }
         }
+
+        renderModelPresetChips();
       }
 
       function saveAISettings() {
         const provider = document.getElementById('modal-ai-provider').value;
-        const model = document.getElementById('modal-ai-model').value;
+        const rawModel = document.getElementById('modal-ai-model').value.trim();
+        const model = rawModel || getDefaultModelForProvider(provider);
         const key = document.getElementById('modal-ai-key').value;
         const endpoint = document.getElementById('modal-custom-endpoint').value;
 
+        document.getElementById('modal-ai-model').value = model;
         localStorage.setItem('astrocheck_ai_provider', provider);
         localStorage.setItem('astrocheck_ai_model', model);
         localStorage.setItem('astrocheck_ai_key', key);
         localStorage.setItem('astrocheck_ai_custom_endpoint', endpoint || '');
+        localStorage.setItem('astrocheck_ai_models_migrated_v2', '1');
 
         updateNavAIStatus();
         closeAISettingsModal();
@@ -2324,7 +2268,17 @@
 
       function loadSavedAISettings() {
         const provider = localStorage.getItem('astrocheck_ai_provider') || 'gemini';
-        const model = localStorage.getItem('astrocheck_ai_model') || 'gemini-2.5-flash';
+        let model = localStorage.getItem('astrocheck_ai_model') || '';
+        const migrated = localStorage.getItem('astrocheck_ai_models_migrated_v2') === '1';
+
+        if (!model || (!migrated && LEGACY_DEFAULT_MODELS.has(model))) {
+          model = getDefaultModelForProvider(provider);
+          if (localStorage.getItem('astrocheck_ai_model')) {
+            localStorage.setItem('astrocheck_ai_model', model);
+          }
+          localStorage.setItem('astrocheck_ai_models_migrated_v2', '1');
+        }
+
         const key = localStorage.getItem('astrocheck_ai_key') || '';
         const endpoint = localStorage.getItem('astrocheck_ai_custom_endpoint') || '';
 
@@ -2333,11 +2287,13 @@
         document.getElementById('modal-ai-key').value = key;
         document.getElementById('modal-custom-endpoint').value = endpoint;
 
-        updateModelPresets();
-        document.getElementById('modal-ai-model').value = model;
+        updateModelPresets(false);
 
+        const keyInd = document.getElementById('key-stored-indicator');
         if (key && key.length > 5) {
-          document.getElementById('key-stored-indicator').classList.remove('hidden');
+          keyInd.classList.remove('hidden');
+        } else {
+          keyInd.classList.add('hidden');
         }
         updateNavAIStatus();
       }
@@ -2345,11 +2301,13 @@
       function updateNavAIStatus() {
         const key = localStorage.getItem('astrocheck_ai_key');
         const provider = localStorage.getItem('astrocheck_ai_provider') || 'AI';
+        const endpoint = localStorage.getItem('astrocheck_ai_custom_endpoint') || '';
         const statusEl = document.getElementById('nav-ai-status');
-        if (key && key.length > 5) {
-          statusEl.innerHTML = `<span class="text-emerald-400 font-bold">● ${provider.toUpperCase()} Configured</span>`;
+        const isCustomReady = (provider === 'other' || provider === 'custom') && endpoint.trim().length > 0;
+        if ((key && key.length > 5) || isCustomReady) {
+          statusEl.innerHTML = `<span class="text-emerald-400 font-bold">● AI Configuration</span>`;
         } else {
-          statusEl.innerHTML = `AI Model Settings`;
+          statusEl.innerHTML = `AI Configuration`;
         }
       }
 
@@ -2367,7 +2325,7 @@
         if (!query) return;
 
         const provider = localStorage.getItem('astrocheck_ai_provider') || 'gemini';
-        const model = localStorage.getItem('astrocheck_ai_model') || 'gemini-2.5-flash';
+        const model = localStorage.getItem('astrocheck_ai_model') || getDefaultModelForProvider(provider);
         const key = localStorage.getItem('astrocheck_ai_key') || '';
         const endpoint = localStorage.getItem('astrocheck_ai_custom_endpoint') || '';
 
@@ -2624,11 +2582,17 @@
         }
 
         const provider = localStorage.getItem('astrocheck_ai_provider') || 'gemini';
-        const model = localStorage.getItem('astrocheck_ai_model') || 'gemini-2.5-flash';
+        const model = localStorage.getItem('astrocheck_ai_model') || getDefaultModelForProvider(provider);
         const key = localStorage.getItem('astrocheck_ai_key') || '';
         const endpoint = localStorage.getItem('astrocheck_ai_custom_endpoint') || '';
 
-        if (provider !== 'custom' && (!key || key.trim().length < 5)) {
+        if ((provider === 'other' || provider === 'custom') && !endpoint.trim()) {
+          alert("Please specify your Custom Base URL or Endpoint in AI Settings.");
+          openAISettingsModal();
+          return;
+        }
+
+        if (provider !== 'other' && provider !== 'custom' && (!key || key.trim().length < 5)) {
           alert("Please configure and save your AI API Key in AI Settings first.");
           openAISettingsModal();
           return;
@@ -2656,14 +2620,7 @@
           container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        const chronologyPrompt = `Provide a comprehensive, actionable chronological predictive synthesis based strictly on the verified planetary positions and active timing cycles in this dossier (Vimshottari Dasha, BaZi Da Yun, Hellenistic Annual Profections, and Mayan cycles).
-
-Structure your response with:
-1. Core Psychological Profile (Personality Traits): 3 core strengths/superpowers and 3 shadow vulnerabilities/mitigations directly derived from planetary dignities and sect.
-2. Master Predictive Timeline: Year-by-year or phase-by-phase projections across Career & Professional, Love Life & Relationships, Finance & Wealth, and Health & Vitality. For each timeline phase, include a distinct 'What to Do (Inspiration & Actionable Advice)' guidance so I can take inspired action.
-3. Retrospective Timeline: Key past developmental and psychological milestones (2010–2025) reflecting the major dasha transitions and profection house shifts.
-
-Ground every insight in specific planetary positions, lords, and branch interactions without generic platitudes or fabrications.`;
+        const chronologyPrompt = `Generate my complete 4-section astrology reading (Section 1: Profile, Section 2: Predictions till 2035 Events Only, Section 3: Past Events 2010-2025, Section 4: Astrologer's Detailed View till 2035) strictly following every rule, heading, detail level (2 to 4 full sentences per cell), timeline rule, and tone instruction using only the pre-calculated dossier provided.`;
 
         try {
           const res = await fetch('/api/ai/explain', {
