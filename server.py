@@ -2,6 +2,7 @@
 Astro Custos FastAPI Web Application Server
 """
 
+import hashlib
 import html
 import os
 from datetime import datetime, timezone
@@ -22,6 +23,9 @@ os.makedirs("static", exist_ok=True)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
+INDEXNOW_KEY = (os.environ.get("INDEXNOW_KEY") or "7c9e6679742540de944be07fc1f90ae7").strip()
+
+
 def _get_base_url(request: Request) -> str:
     """Resolve canonical public origin from env override or incoming request headers."""
     configured = (os.environ.get("SITE_URL") or os.environ.get("PUBLIC_BASE_URL") or "").strip().rstrip("/")
@@ -30,6 +34,27 @@ def _get_base_url(request: Request) -> str:
     proto = (request.headers.get("x-forwarded-proto") or request.url.scheme).split(",")[0].strip()
     host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc).split(",")[0].strip()
     return f"{proto}://{host}".rstrip("/")
+
+
+def _get_lastmod_date() -> str:
+    """Return actual last modification date (UTC) of primary files for accurate sitemap lastmod."""
+    mtimes = [os.path.getmtime(p) for p in ("static/index.html", "server.py") if os.path.exists(p)]
+    ts = max(mtimes) if mtimes else datetime.now(timezone.utc).timestamp()
+    return datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat()
+
+
+def _validated_response(
+    request: Request,
+    content: str,
+    media_type: str,
+    cache_control: str = "public, max-age=0, must-revalidate",
+) -> Response:
+    """Attach SHA-256 ETag and Cache-Control headers with 304 Not Modified support."""
+    etag = f'"{hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]}"'
+    headers = {"ETag": etag, "Cache-Control": cache_control}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return Response(content=content, media_type=media_type, headers=headers)
 
 class ChartRequest(BaseModel):
     birth_date: str
@@ -64,7 +89,7 @@ async def serve_index(request: Request):
         content = f.read()
     content = content.replace("__SITE_URL__", base_url)
     content = content.replace("<!-- __GOOGLE_SITE_VERIFICATION__ -->", gsc_meta)
-    return HTMLResponse(content=content)
+    return _validated_response(request, content, media_type="text/html; charset=utf-8")
 
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
@@ -105,24 +130,34 @@ async def serve_robots(request: Request):
         "",
         f"Sitemap: {base_url}/sitemap.xml",
     ]
-    return PlainTextResponse("\n".join(lines) + "\n")
+    return _validated_response(
+        request,
+        "\n".join(lines) + "\n",
+        media_type="text/plain; charset=utf-8",
+        cache_control="public, max-age=3600",
+    )
 
 
 @app.get("/sitemap.xml")
 async def serve_sitemap(request: Request):
     base_url = html.escape(_get_base_url(request), quote=True)
-    today_iso = datetime.now(timezone.utc).date().isoformat()
+    lastmod_iso = _get_lastmod_date()
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{base_url}/</loc>
-    <lastmod>{today_iso}</lastmod>
+    <lastmod>{lastmod_iso}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 </urlset>
 """
-    return Response(content=xml, media_type="application/xml")
+    return _validated_response(
+        request,
+        xml,
+        media_type="application/xml; charset=utf-8",
+        cache_control="public, max-age=3600",
+    )
 
 
 @app.get("/llms.txt", response_class=PlainTextResponse)
@@ -147,7 +182,17 @@ async def serve_llms_txt(request: Request):
 - No API key is required for chart computation, convergence scoring, or markdown/.txt dossier export.
 - Optional Bring-Your-Own-Key AI integration supports Google Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, and custom OpenAI-compatible endpoints, stored strictly in browser localStorage.
 """
-    return PlainTextResponse(text)
+    return _validated_response(
+        request,
+        text,
+        media_type="text/plain; charset=utf-8",
+        cache_control="public, max-age=3600",
+    )
+
+
+@app.get(f"/{INDEXNOW_KEY}.txt", response_class=PlainTextResponse)
+async def serve_indexnow_key():
+    return PlainTextResponse(INDEXNOW_KEY)
 
 
 @app.get("/favicon.ico")
