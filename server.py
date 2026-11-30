@@ -158,9 +158,9 @@ async def serve_favicon():
     raise HTTPException(status_code=404, detail="Favicon not found")
 
 
-@app.get("/google0a3a640b48be6f69.html", response_class=PlainTextResponse)
+@app.get("/google9a5985a01c9c40ce.html", response_class=PlainTextResponse)
 async def serve_google_verification():
-    return PlainTextResponse("google-site-verification: google0a3a640b48be6f69.html")
+    return PlainTextResponse("google-site-verification: google9a5985a01c9c40ce.html")
 
 @app.post("/api/calculate")
 async def calculate_endpoint(req: ChartRequest):
