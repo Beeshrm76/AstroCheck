@@ -2,10 +2,12 @@
 AstroCheck FastAPI Web Application Server
 """
 
+import html
 import os
+from datetime import datetime, timezone
 import uvicorn
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
@@ -18,6 +20,16 @@ app = FastAPI(title="AstroCheck — Six-Culture Verified Natal System", version=
 # Mount static folder
 os.makedirs("static", exist_ok=True)
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+def _get_base_url(request: Request) -> str:
+    """Resolve canonical public origin from env override or incoming request headers."""
+    configured = (os.environ.get("SITE_URL") or os.environ.get("PUBLIC_BASE_URL") or "").strip().rstrip("/")
+    if configured:
+        return configured
+    proto = request.headers.get("x-forwarded-proto") or request.url.scheme
+    host = request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc
+    return f"{proto}://{host}".rstrip("/")
 
 class ChartRequest(BaseModel):
     birth_date: str
@@ -40,9 +52,110 @@ class AIExplainRequest(BaseModel):
     dossier_text: Optional[str] = ""
 
 @app.get("/", response_class=HTMLResponse)
-async def serve_index():
+async def serve_index(request: Request):
+    base_url = _get_base_url(request)
+    gsc_token = (os.environ.get("GOOGLE_SITE_VERIFICATION") or "").strip()
+    gsc_meta = (
+        f'<meta name="google-site-verification" content="{html.escape(gsc_token, quote=True)}">'
+        if gsc_token
+        else ""
+    )
     with open("static/index.html", "r", encoding="utf-8") as f:
-        return f.read()
+        content = f.read()
+    content = content.replace("__SITE_URL__", base_url)
+    content = content.replace("<!-- __GOOGLE_SITE_VERIFICATION__ -->", gsc_meta)
+    return HTMLResponse(content=content)
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+async def serve_robots(request: Request):
+    base_url = _get_base_url(request)
+    lines = [
+        "# Standard Search & AI Search Crawlers",
+        "User-agent: Googlebot",
+        "Allow: /",
+        "",
+        "User-agent: Bingbot",
+        "Allow: /",
+        "",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "",
+        "User-agent: GPTBot",
+        "Allow: /",
+        "",
+        "User-agent: ChatGPT-User",
+        "Allow: /",
+        "",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        "User-agent: Applebot-Extended",
+        "Allow: /",
+        "",
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /api/",
+        "",
+        f"Sitemap: {base_url}/sitemap.xml",
+    ]
+    return PlainTextResponse("\n".join(lines) + "\n")
+
+
+@app.get("/sitemap.xml")
+async def serve_sitemap(request: Request):
+    base_url = html.escape(_get_base_url(request), quote=True)
+    today_iso = datetime.now(timezone.utc).date().isoformat()
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{base_url}/</loc>
+    <lastmod>{today_iso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+"""
+    return Response(content=xml, media_type="application/xml")
+
+
+@app.get("/llms.txt", response_class=PlainTextResponse)
+async def serve_llms_txt(request: Request):
+    base_url = _get_base_url(request)
+    text = f"""# AstroCheck
+
+> Deterministic six-culture natal chart calculator verified against Swiss Ephemeris and NASA JPL DE421, with an exportable AI prompt + dossier through 2035.
+
+## Primary Page
+- [AstroCheck Calculator & Overview]({base_url}/): Enter date, AM/PM time, certainty, gender, and birthplace coordinates to generate all six charts and a 9-domain convergence matrix.
+
+## Calculated Traditions
+- Jyotisha (Vedic Sidereal — Lahiri Ayanamsha, Nakshatras, Vimshottari Mahadasha & Antardasha)
+- Western Hellenistic (Tropical Whole Sign houses, Day/Night Sect, Lots of Fortune & Spirit, Annual Profections)
+- Chinese BaZi (Four Pillars of Destiny, Day Master, Ten Gods, Five Elements, 10-year Da Yun)
+- Maya Calendar (Long Count, Tzolk'in, Haab' via GMT 584283 correlation)
+- Tibetan Elemental / Jungtsi (60-year Rabjung cycle, Mewa, Parkha)
+- Swiss Ephemeris & NASA JPL DE421 (Skyfield dual-engine astronomical verification)
+
+## Key Properties
+- No API key is required for chart computation, convergence scoring, or markdown/.txt dossier export.
+- Optional Bring-Your-Own-Key AI integration supports Google Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, and custom OpenAI-compatible endpoints, stored strictly in browser localStorage.
+"""
+    return PlainTextResponse(text)
+
+
+@app.get("/favicon.ico")
+async def serve_favicon():
+    favicon_path = os.path.join("static", "favicon.svg")
+    if os.path.exists(favicon_path):
+        return FileResponse(favicon_path, media_type="image/svg+xml")
+    raise HTTPException(status_code=404, detail="Favicon not found")
 
 @app.post("/api/calculate")
 async def calculate_endpoint(req: ChartRequest):
