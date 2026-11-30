@@ -270,6 +270,16 @@
     }
 
     /* Aligned custom chevron inside rounded select dropdowns */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #natal-calculator,
+    #methodology-faq,
+    #faq {
+      scroll-margin-top: 2rem;
+    }
+
     select.clay-input {
       -webkit-appearance: none;
       -moz-appearance: none;
@@ -1231,14 +1241,15 @@
         <!-- Chat History Box with Inset Scroll Containment -->
         <div class="clay-scroll-panel">
           <div id="ai-chat-box" class="clay-scroll-box p-5 min-h-[260px] max-h-[460px] space-y-4 text-base">
-          <div class="p-5 rounded-2xl bg-purple-950/40 border border-purple-500/20 text-slate-300">
-            <p class="font-bold text-purple-300 text-sm mb-1.5">🔮 System Ready</p>
-            <p class="text-sm leading-relaxed">
-              Your verified natal chart is loaded. Click one of the suggested questions above or enter a custom prompt
-              below.
-              Make sure you have saved your API key in <span class="text-amber-300 font-bold cursor-pointer underline"
-                onclick="openAISettingsModal()">AI Settings</span>.
-            </p>
+            <div class="p-5 rounded-2xl bg-purple-950/40 border border-purple-500/20 text-slate-300">
+              <p class="font-bold text-purple-300 text-sm mb-1.5">🔮 System Ready</p>
+              <p class="text-sm leading-relaxed">
+                Your verified natal chart is loaded. Click one of the suggested questions above or enter a custom prompt
+                below.
+                Make sure you have saved your API key in <span class="text-amber-300 font-bold cursor-pointer underline"
+                  onclick="openAISettingsModal()">AI Settings</span>.
+              </p>
+            </div>
           </div>
         </div>
 
