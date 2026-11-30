@@ -1,5 +1,5 @@
 """
-AstroCheck FastAPI Web Application Server
+Astro Custos FastAPI Web Application Server
 """
 
 import html
@@ -15,7 +15,7 @@ from typing import Optional
 from app_engine import calculate_chart, build_prediction_prompt
 from ai_service import query_ai_model
 
-app = FastAPI(title="AstroCheck — Six-Culture Verified Natal System", version="2.0.0")
+app = FastAPI(title="Astro Custos — Six-Culture Verified Natal System", version="2.0.0")
 
 # Mount static folder
 os.makedirs("static", exist_ok=True)
@@ -128,12 +128,12 @@ async def serve_sitemap(request: Request):
 @app.get("/llms.txt", response_class=PlainTextResponse)
 async def serve_llms_txt(request: Request):
     base_url = _get_base_url(request)
-    text = f"""# AstroCheck
+    text = f"""# Astro Custos
 
 > Deterministic six-culture natal chart calculator verified against Swiss Ephemeris and NASA JPL DE421, with an exportable AI prompt + dossier through 2035.
 
 ## Primary Page
-- [AstroCheck Calculator & Overview]({base_url}/): Enter date, AM/PM time, certainty, gender, and birthplace coordinates to generate all six charts and a 9-domain convergence matrix.
+- [Astro Custos Calculator & Overview]({base_url}/): Enter date, AM/PM time, certainty, gender, and birthplace coordinates to generate all six charts and a 9-domain convergence matrix.
 
 ## Calculated Traditions
 - Jyotisha (Vedic Sidereal — Lahiri Ayanamsha, Nakshatras, Vimshottari Mahadasha & Antardasha)
@@ -212,7 +212,7 @@ if __name__ == "__main__":
     host = os.environ.get("HOST", "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
     is_prod = bool(os.environ.get("PORT"))
     print("\n" + "=" * 60)
-    print("✨ AstroCheck Web App is ready!")
+    print("✨ Astro Custos Web App is ready!")
     print(f"👉 Running on http://{host}:{port}")
     print("=" * 60 + "\n")
     uvicorn.run("server:app", host=host, port=port, reload=not is_prod)

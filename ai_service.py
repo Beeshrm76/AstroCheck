@@ -126,8 +126,8 @@ def query_ai_model(
             headers = {
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
-                "HTTP-Referer": "https://astrocheck.local",
-                "X-Title": "AstroCheck Six-Culture Chart"
+                "HTTP-Referer": "https://astrocustos.local",
+                "X-Title": "Astro Custos Six-Culture Chart"
             }
             payload = {
                 "model": selected_model,

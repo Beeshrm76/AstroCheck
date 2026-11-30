@@ -1,5 +1,5 @@
 """
-AstroCheck Core Calculation Engine
+Astro Custos Core Calculation Engine
 Deterministic computation across 6 cultures:
 1. Shared Astronomical Base (Swiss Ephemeris / Skyfield)
 2. Jyotisha (Vedic Sidereal Lahiri)
@@ -435,7 +435,7 @@ BZ_TRINES = ["申子辰", "亥卯未", "寅午戌", "巳酉丑"]
 
 
 def build_prediction_prompt(as_of_date: Optional[str] = None) -> str:
-    """Return the exact standardized 4-section AstroCheck AI prompt."""
+    """Return the exact standardized 4-section Astro Custos AI prompt."""
     date_str = as_of_date or dt.now().strftime('%Y-%m-%d')
     return f"""ROLE: You are a formatter and interpreter of ONE pre-calculated astrology
 dossier. The dossier below is your ONLY source of truth.

@@ -1,6 +1,6 @@
-# AstroCheck
+# Astro Custos
 
-**AstroCheck** is a local-first web app that calculates and cross-checks a birth chart across six traditional astrological and astronomical systems—without relying on AI to guess planetary positions.
+**Astro Custos** is a local-first web app that calculates and cross-checks a birth chart across six traditional astrological and astronomical systems—without relying on AI to guess planetary positions.
 
 First, deterministic Python and astronomical libraries (`pysweph` / Swiss Ephemeris, `skyfield` / JPL DE421, `lunar_python`, `convertdate`, and `timezonefinder`) compute every degree, house, pillar, and timing cycle in milliseconds. Then, if you want a written interpretation or forecast through **2035**, you can either copy the ready-to-use **Prompt + Dossier** into any external AI chat or connect your own API key inside the app.
 
@@ -25,8 +25,8 @@ First, deterministic Python and astronomical libraries (`pysweph` / Swiss Epheme
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/BeeShrm76/AstroCheck.git
-cd AstroCheck
+git clone https://github.com/BeeShrm76/AstroCustos.git
+cd AstroCustos
 ```
 
 ### 2. Create and activate a virtual environment (recommended)
@@ -66,7 +66,7 @@ Open either address below:
 
 ---
 
-## How to Use AstroCheck
+## How to Use Astro Custos
 
 ### 1. Calculate a Chart
 1. Enter **Date of Birth** (`YYYY/MM/DD`), **Time of Birth** (`AM` / `PM`), **Time Certainty**, and **Gender**.
@@ -101,7 +101,7 @@ If you want to use **Ask Live AI** or **Generate with AI** inside the app:
 ## Project Structure
 
 ```text
-AstroCheck/
+AstroCustos/
 ├── server.py           # FastAPI web server & API routes (/ , /api/calculate , /api/ai/explain)
 ├── app_engine.py       # Six-culture astronomical calculations, cycle ledger (2010–2035), dossier builder
 ├── ai_service.py       # Multi-provider AI API client (Gemini, OpenAI, Anthropic, Groq, OpenRouter, Custom)
@@ -118,8 +118,8 @@ AstroCheck/
 
 ### Docker
 ```bash
-docker build -t astrocheck .
-docker run -d -p 8000:8000 astrocheck
+docker build -t astro-custos .
+docker run -d -p 8000:8000 astro-custos
 ```
 Then open `http://localhost:8000`.
 
@@ -141,4 +141,4 @@ Then open `http://localhost:8000`.
 
 ## Disclaimer
 
-AstroCheck is an educational and comparative research tool for historical astronomical and symbolic systems. Outputs represent traditional symbolic frameworks rather than empirical science and must not be used for medical, legal, diagnostic, or financial decisions.
+Astro Custos is an educational and comparative research tool for historical astronomical and symbolic systems. Outputs represent traditional symbolic frameworks rather than empirical science and must not be used for medical, legal, diagnostic, or financial decisions.
