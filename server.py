@@ -27,8 +27,8 @@ def _get_base_url(request: Request) -> str:
     configured = (os.environ.get("SITE_URL") or os.environ.get("PUBLIC_BASE_URL") or "").strip().rstrip("/")
     if configured:
         return configured
-    proto = request.headers.get("x-forwarded-proto") or request.url.scheme
-    host = request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme).split(",")[0].strip()
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc).split(",")[0].strip()
     return f"{proto}://{host}".rstrip("/")
 
 class ChartRequest(BaseModel):
