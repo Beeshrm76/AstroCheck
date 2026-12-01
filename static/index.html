@@ -1351,31 +1351,31 @@
   <!-- ===================================================================== -->
   <!-- AI SETTINGS MODAL -->
   <!-- ===================================================================== -->
-  <div id="ai-modal"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden">
-    <div class="clay-card p-8 sm:p-10 max-w-lg w-full space-y-7 relative border-purple-500/40">
+  <div id="ai-modal" onclick="if (event.target === this) closeAISettingsModal()"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md overflow-y-auto hidden">
+    <div class="clay-card !transform-none p-5 sm:p-7 max-w-lg w-full max-h-[92vh] flex flex-col gap-4 relative border-purple-500/40">
 
-      <div class="flex items-center justify-between border-b border-slate-700/60 pb-4">
-        <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
-            <i data-lucide="cpu" class="w-6 h-6"></i>
+      <div class="flex items-center justify-between border-b border-slate-700/60 pb-3.5 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
           </div>
           <div>
-            <p class="font-tarot text-xl font-bold text-purple-200">AI Model &amp; API Key Settings</p>
-            <p class="text-xs sm:text-sm text-slate-400">Stored safely in your browser localStorage only.</p>
+            <p class="font-tarot text-lg sm:text-xl font-bold text-purple-200 leading-tight">AI Model &amp; API Key Settings</p>
+            <p class="text-xs text-slate-400">Stored safely in your browser localStorage only.</p>
           </div>
         </div>
-        <button onclick="closeAISettingsModal()" class="text-slate-400 hover:text-white p-1">
-          <i data-lucide="x" class="w-6 h-6"></i>
+        <button type="button" onclick="closeAISettingsModal()" class="text-slate-400 hover:text-white p-1 shrink-0" aria-label="Close AI Settings">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="space-y-5">
+      <div class="space-y-4 overflow-y-auto min-h-0 pr-1 clay-scroll-box">
         <!-- Provider Selection -->
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">AI Provider</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">AI Provider</label>
           <select id="modal-ai-provider" onchange="updateModelPresets(true)"
-            class="clay-input w-full px-5 py-3.5 text-base bg-slate-900">
+            class="clay-input w-full px-4 py-2.5 text-sm sm:text-base bg-slate-900 cursor-pointer">
             <option value="gemini">Google Gemini</option>
             <option value="openai">OpenAI</option>
             <option value="anthropic">Anthropic Claude</option>
@@ -1387,48 +1387,48 @@
 
         <!-- Custom Endpoint (Shown if Other is selected) -->
         <div id="modal-custom-endpoint-container" class="hidden">
-          <label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">Custom Base URL / API
+          <label class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">Custom Base URL / API
             Endpoint</label>
           <input type="text" id="modal-custom-endpoint"
             placeholder="e.g. https://api.deepseek.com/v1 or http://localhost:11434/v1"
-            class="clay-input w-full px-5 py-3.5 text-base font-mono">
-          <p class="text-xs text-slate-400 mt-1.5">OpenAI-compatible REST API endpoint (DeepSeek, Ollama, Together AI,
+            class="clay-input w-full px-4 py-2.5 text-sm font-mono">
+          <p class="text-xs text-slate-400 mt-1">OpenAI-compatible REST API endpoint (DeepSeek, Ollama, Together AI,
             Mistral, Local vLLM, etc.)</p>
         </div>
 
         <!-- Model Name -->
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">Model ID</label>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">Model ID</label>
           <input type="text" id="modal-ai-model" value="gemini-3.8-flash"
-            class="clay-input w-full px-5 py-3.5 text-base font-mono">
-          <p id="modal-model-hint" class="text-xs text-slate-400 mt-1.5">Recommended: gemini-3.8-flash</p>
-          <div id="modal-model-presets" class="flex flex-wrap gap-1.5 mt-2"></div>
+            class="clay-input w-full px-4 py-2.5 text-sm sm:text-base font-mono">
+          <p id="modal-model-hint" class="text-xs text-slate-400 mt-1">Recommended: gemini-3.8-flash</p>
+          <div id="modal-model-presets" class="flex flex-wrap gap-1.5 mt-1.5"></div>
         </div>
 
         <!-- API Key Input -->
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider flex justify-between">
+          <label class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider flex justify-between">
             <span>API Key</span>
             <span id="key-stored-indicator" class="text-emerald-400 text-xs hidden">✓ Saved locally</span>
           </label>
           <div class="relative">
             <input type="password" id="modal-ai-key" placeholder="Paste your API key here..."
-              class="clay-input w-full px-5 py-3.5 text-base font-mono pr-12">
+              class="clay-input w-full px-4 py-2.5 text-sm sm:text-base font-mono pr-11">
             <button type="button" onclick="toggleKeyVisibility()"
-              class="absolute right-4 top-3.5 text-slate-400 hover:text-white">
+              class="absolute right-3.5 top-2.5 text-slate-400 hover:text-white" aria-label="Toggle API Key visibility">
               <i data-lucide="eye" id="eye-icon" class="w-5 h-5"></i>
             </button>
           </div>
-          <p class="text-xs text-slate-400 mt-1.5">Your key is never stored on our server. It calls your provider API
+          <p class="text-xs text-slate-400 mt-1">Your key is never stored on our server. It calls your provider API
             directly.</p>
         </div>
       </div>
 
-      <div class="flex items-center justify-end gap-4 pt-3">
-        <button onclick="closeAISettingsModal()" class="clay-button-secondary px-6 py-3.5 text-sm font-bold">
+      <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-700/60 shrink-0">
+        <button type="button" onclick="closeAISettingsModal()" class="clay-button-secondary px-5 py-2.5 text-sm font-bold">
           Cancel
         </button>
-        <button onclick="saveAISettings()" class="clay-button-primary px-8 py-3.5 text-sm font-extrabold">
+        <button type="button" onclick="saveAISettings()" class="clay-button-primary px-7 py-2.5 text-sm font-extrabold">
           Save Settings
         </button>
       </div>
@@ -2341,11 +2341,13 @@
       // AI Settings Modal
       function openAISettingsModal() {
         document.getElementById('ai-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
         loadSavedAISettings();
       }
 
       function closeAISettingsModal() {
         document.getElementById('ai-modal').classList.add('hidden');
+        document.body.style.overflow = '';
       }
 
       function toggleKeyVisibility() {
