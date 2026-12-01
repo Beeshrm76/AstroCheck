@@ -119,48 +119,17 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Self-hosted Production Tailwind CSS (zero CDN runtime compiler / zero redirect) -->
+  <link rel="stylesheet" href="/static/tailwind.min.css">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Self-hosted Lucide Icons (v1.84.0, zero redirect) -->
+  <script src="/static/lucide.min.js"></script>
 
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Outfit', 'sans-serif'],
-            tarot: ['Cinzel', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            cosmic: {
-              950: '#070814',
-              900: '#0c0e21',
-              850: '#11142e',
-              800: '#171b3d',
-              700: '#232959',
-            },
-            tarotGold: '#f6c445',
-            tarotSun: '#fbbf24',
-            tarotMoon: '#818cf8',
-            tarotStar: '#38bdf8',
-            tarotRose: '#f43f5e',
-            tarotEmerald: '#10b981',
-            tarotPurple: '#a855f7'
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     /* Claymorphism 3D tactile utilities with larger proportions */
@@ -633,7 +602,7 @@
       page-break-inside: avoid !important;
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 
 <body
