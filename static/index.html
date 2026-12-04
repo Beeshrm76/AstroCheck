@@ -12,8 +12,10 @@
   <!-- __GOOGLE_SITE_VERIFICATION__ -->
 
   <link rel="canonical" href="__SITE_URL__/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="apple-touch-icon" href="/static/og-image.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/static/favicon-192.png">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
@@ -39,6 +41,12 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Astro Custos",
+        "alternateName": ["AstroCustos", "Astro Custos Natal Calculator"],
+        "url": "__SITE_URL__/"
+      },
       {
         "@type": "WebApplication",
         "name": "Astro Custos",

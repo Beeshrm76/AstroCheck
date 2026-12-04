@@ -197,6 +197,9 @@ async def serve_indexnow_key():
 
 @app.get("/favicon.ico")
 async def serve_favicon():
+    ico_path = os.path.join("static", "favicon.ico")
+    if os.path.exists(ico_path):
+        return FileResponse(ico_path, media_type="image/x-icon")
     favicon_path = os.path.join("static", "favicon.svg")
     if os.path.exists(favicon_path):
         return FileResponse(favicon_path, media_type="image/svg+xml")
